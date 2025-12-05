@@ -1,0 +1,86 @@
+/* Yedek Parça Envanteri Page Styles */
+
+.yedekparca-container {
+  width: 100%;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header Section */
+.yedekparca-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.yedekparca-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Stock Status Colors - Based on Requirements 6.1, 6.2 */
+.stok-kritik {
+  color: #f44336 !important;
+  font-weight: bold;
+}
+
+.stok-dusuk {
+  color: #ff9800 !important;
+  font-weight: bold;
+}
+
+.stok-normal {
+  color: #4caf50 !important;
+  font-weight: bold;
+}
+
+.stok-chip-kritik {
+  background-color: #ffebee !important;
+  color: #f44336 !important;
+  font-weight: bold;
+}
+
+.stok-chip-dusuk {
+  background-color: #fff3e0 !important;
+  color: #ff9800 !important;
+  font-weight: bold;
+}
+
+.stok-chip-normal {
+  background-color: #e8f5e9 !important;
+  color: #4caf50 !important;
+  font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .yedekparca-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .yedekparca-title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .yedekparca-title {
+    font-size: 1.5rem;
+  }
+}

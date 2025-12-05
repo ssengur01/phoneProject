@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cache Temizleme - MTYS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #dc2626;
+        }
+        .success {
+            background: #22c55e;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+        }
+        .info {
+            background: #3b82f6;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .test-users {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 5px;
+        }
+        .user-card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid;
+            border-radius: 3px;
+        }
+        .admin { border-color: #ef4444; }
+        .personel { border-color: #3b82f6; }
+        .teknisyen { border-color: #22c55e; }
+        code {
+            background: #e5e7eb;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 MTYS Cache Temizleme</h1>
+        
+        <div class="info">
+            <strong>⚠️ Önemli:</strong> Bu sayfa tüm tarayıcı cache'ini temizleyecek ve login sayfasına yönlendirecek.
+        </div>
+
+        <button onclick="clearEverything()">🗑️ Tüm Cache'i Temizle ve Yeniden Başlat</button>
+
+        <div id="success" class="success">
+            ✅ Cache temizlendi! 3 saniye içinde login sayfasına yönlendirileceksiniz...
+        </div>
+
+        <div class="test-users">
+            <h2>👥 Test Kullanıcıları</h2>
+            
+            <div class="user-card admin">
+                <h3>🔴 Admin (7 Menü)</h3>
+                <p><strong>Email:</strong> <code>admin@techmobileistanbul.com</code></p>
+                <p><strong>Görecekleri:</strong> Dashboard, Envanter, İkinci El, Servis, Sıfır İşlemler, Kasa, Ayarlar</p>
+            </div>
+
+            <div class="user-card personel">
+                <h3>🔵 Personel (4 Menü)</h3>
+                <p><strong>Email:</strong> <code>personel@techmobileistanbul.com</code></p>
+                <p><strong>Görecekleri:</strong> Dashboard, Envanter, İkinci El, Sıfır İşlemler</p>
+            </div>
+
+            <div class="user-card teknisyen">
+                <h3>🟢 Teknisyen (2 Menü)</h3>
+                <p><strong>Email:</strong> <code>teknisyen@techmobileistanbul.com</code></p>
+                <p><strong>Şifre:</strong> <code>123456</code></p>
+                <p><strong>Görecekleri:</strong> Dashboard, Servis</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function clearEverything() {
+            console.log('🧹 Temizlik başlıyor...');
+            
+            // 1. localStorage temizle
+            localStorage.clear();
+            console.log('✅ localStorage temizlendi');
+            
+            // 2. sessionStorage temizle
+            sessionStorage.clear();
+            console.log('✅ sessionStorage temizlendi');
+            
+            // 3. Tüm cookie'leri temizle
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            console.log('✅ Cookies temizlendi');
+            
+            // 4. IndexedDB temizle
+            try {
+                const databases = await indexedDB.databases();
+                databases.forEach(db => {
+                    indexedDB.deleteDatabase(db.name);
+                    console.log(`✅ IndexedDB temizlendi: ${db.name}`);
+                });
+            } catch (e) {
+                console.log('IndexedDB temizleme atlandı');
+            }
+            
+            // 5. Service Worker'ları temizle
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for(let registration of registrations) {
+                        registration.unregister();
+                        console.log('✅ Service Worker temizlendi');
+                    }
+                });
+            }
+            
+            // 6. Cache API'yi temizle
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                        console.log(`✅ Cache temizlendi: ${name}`);
+                    }
+                });
+            }
+            
+            // Başarı mesajını göster
+            document.getElementById('success').style.display = 'block';
+            
+            // 3 saniye sonra login sayfasına yönlendir
+            setTimeout(() => {
+                window.location.href = '/login';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

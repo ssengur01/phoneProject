@@ -1,0 +1,215 @@
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #263238 0%, #37474f 100%);
+  color: white;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+/* User info section with role badge */
+.sidebar-user-info {
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.5rem;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: fit-content;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-nav {
+  padding: 1.5rem 0;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-list li {
+  margin: 0.25rem 0.75rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  color: #ecf0f1;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  position: relative;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.menu-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(180deg, #42a5f5 0%, #1e88e5 100%);
+  border-radius: 0 3px 3px 0;
+  transition: height 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+}
+
+.menu-item:hover::before {
+  height: 70%;
+}
+
+.menu-item.active {
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.2) 0%, rgba(21, 101, 192, 0.3) 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.3);
+}
+
+.menu-item.active::before {
+  height: 100%;
+}
+
+.menu-icon {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.menu-label {
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Scrollbar styling for sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 220px;
+  }
+  
+  .menu-item {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+  }
+  
+  .menu-icon {
+    font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+  }
+  
+  .sidebar-user-info {
+    padding: 1rem 0.5rem;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .role-badge {
+    font-size: 0.625rem;
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+    width: 100%;
+  }
+  
+  .sidebar-nav {
+    padding: 1rem 0;
+  }
+  
+  .menu-list li {
+    margin: 0.25rem 0.5rem;
+  }
+  
+  .menu-item {
+    padding: 0.875rem;
+    justify-content: center;
+    gap: 0;
+  }
+  
+  .menu-label {
+    display: none;
+  }
+  
+  .menu-icon {
+    font-size: 1.5rem;
+  }
+  
+  .menu-item::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 60px;
+  }
+  
+  .menu-item {
+    padding: 0.75rem;
+  }
+  
+  .menu-icon {
+    font-size: 1.375rem;
+  }
+}

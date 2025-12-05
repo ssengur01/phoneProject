@@ -1,0 +1,316 @@
+/* Global Form Dialog Styles - Modern & Spacious Design */
+
+/* Dialog Container */
+.form-dialog-container .MuiDialog-paper {
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+  max-width: 950px !important;
+  width: 96vw;
+  max-height: 92vh;
+}
+
+/* Dialog Title */
+.form-dialog-title {
+  padding: 32px 40px 24px 40px !important;
+  border-bottom: 2px solid #f0f0f0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.form-dialog-title .MuiTypography-root {
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+
+/* Dialog Content */
+.form-dialog-content {
+  padding: 40px !important;
+  background-color: #fafafa;
+}
+
+/* Form Grid Spacing */
+.form-dialog-content .MuiGrid-container {
+  row-gap: 28px !important;
+  column-gap: 24px !important;
+}
+
+/* Text Fields */
+.form-dialog-content .MuiTextField-root {
+  width: 100%;
+}
+
+.form-dialog-content .MuiInputBase-root {
+  background-color: #ffffff;
+  border-radius: 10px;
+  font-size: 1.0625rem;
+  transition: all 0.2s ease;
+}
+
+.form-dialog-content .MuiInputBase-input {
+  padding: 16px 18px !important;
+  font-size: 1.0625rem;
+  color: #2c3e50;
+  line-height: 1.5;
+}
+
+.form-dialog-content .MuiInputLabel-root {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #5a6c7d;
+  transform: translate(18px, 16px) scale(1);
+}
+
+.form-dialog-content .MuiInputLabel-shrink {
+  transform: translate(16px, -10px) scale(0.85);
+  background-color: #fafafa;
+  padding: 0 8px;
+  font-weight: 600;
+  color: #1976d2;
+}
+
+.form-dialog-content .MuiOutlinedInput-root {
+  border-radius: 10px;
+}
+
+.form-dialog-content .MuiOutlinedInput-notchedOutline {
+  border-color: #d1d9e0;
+  border-width: 2px;
+}
+
+.form-dialog-content .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #1976d2;
+  border-width: 2px;
+}
+
+.form-dialog-content .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #1976d2;
+  border-width: 2.5px;
+}
+
+/* Select Fields */
+.form-dialog-content .MuiSelect-select {
+  padding: 16px 18px !important;
+  font-size: 1.0625rem;
+}
+
+/* Multiline Text Fields */
+.form-dialog-content .MuiInputBase-multiline {
+  padding: 0 !important;
+}
+
+.form-dialog-content .MuiInputBase-inputMultiline {
+  padding: 16px 18px !important;
+  line-height: 1.7;
+}
+
+/* Helper Text */
+.form-dialog-content .MuiFormHelperText-root {
+  margin-left: 18px;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Error State */
+.form-dialog-content .MuiFormHelperText-root.Mui-error {
+  font-weight: 500;
+}
+
+/* Alerts */
+.form-dialog-content .MuiAlert-root {
+  margin-bottom: 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  padding: 14px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-dialog-content .MuiAlert-message {
+  padding: 3px 0;
+  line-height: 1.6;
+}
+
+/* Dialog Actions */
+.form-dialog-actions {
+  padding: 24px 40px 32px 40px !important;
+  border-top: 2px solid #f0f0f0;
+  background-color: #ffffff;
+  gap: 16px;
+}
+
+.form-dialog-actions .MuiButton-root {
+  padding: 14px 40px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-transform: none;
+  border-radius: 10px;
+  letter-spacing: 0.3px;
+  min-width: 140px;
+  transition: all 0.2s ease;
+}
+
+.form-dialog-actions .MuiButton-outlined {
+  border-width: 2px;
+  border-color: #d1d9e0;
+  color: #5a6c7d;
+  font-weight: 600;
+}
+
+.form-dialog-actions .MuiButton-outlined:hover {
+  border-width: 2px;
+  border-color: #1976d2;
+  background-color: rgba(25, 118, 210, 0.08);
+  color: #1976d2;
+}
+
+.form-dialog-actions .MuiButton-contained {
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+.form-dialog-actions .MuiButton-contained:hover {
+  box-shadow: 0 6px 16px rgba(25, 118, 210, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Loading State */
+.form-dialog-content .MuiCircularProgress-root {
+  margin-right: 8px;
+}
+
+/* Autocomplete Fields */
+.form-dialog-content .MuiAutocomplete-root .MuiInputBase-root {
+  padding: 8px 18px !important;
+}
+
+.form-dialog-content .MuiAutocomplete-input {
+  padding: 8px 6px !important;
+  font-size: 1.0625rem !important;
+}
+
+/* Date Pickers */
+.form-dialog-content .MuiInputBase-root.MuiInputBase-adornedEnd {
+  padding-right: 8px;
+}
+
+/* Checkbox & Radio */
+.form-dialog-content .MuiFormControlLabel-root {
+  margin-left: 0;
+  margin-right: 24px;
+}
+
+.form-dialog-content .MuiFormControlLabel-label {
+  font-size: 1rem;
+  color: #2c3e50;
+}
+
+/* Section Dividers */
+.form-section-divider {
+  margin: 36px 0 28px 0;
+  border: none;
+  border-top: 2px solid #e8eaed;
+}
+
+.form-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1976d2;
+  display: inline-block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .form-dialog-container .MuiDialog-paper {
+    max-width: 100% !important;
+    width: 100vw;
+    margin: 16px;
+    max-height: calc(100vh - 32px);
+  }
+
+  .form-dialog-title {
+    padding: 24px 24px 20px 24px !important;
+  }
+
+  .form-dialog-title .MuiTypography-root {
+    font-size: 1.625rem !important;
+  }
+
+  .form-dialog-content {
+    padding: 24px !important;
+  }
+
+  .form-dialog-content .MuiGrid-container {
+    row-gap: 24px !important;
+    column-gap: 0 !important;
+  }
+
+  .form-dialog-actions {
+    padding: 20px 24px 24px 24px !important;
+    flex-direction: column-reverse;
+  }
+
+  .form-dialog-actions .MuiButton-root {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-dialog-title .MuiTypography-root {
+    font-size: 1.375rem !important;
+  }
+
+  .form-dialog-content .MuiInputBase-input {
+    padding: 14px 16px !important;
+    font-size: 1rem;
+  }
+
+  .form-dialog-content .MuiInputLabel-root {
+    font-size: 1rem;
+  }
+
+  .form-dialog-actions .MuiButton-root {
+    padding: 12px 28px;
+    font-size: 1rem;
+  }
+}
+
+/* Focus Visible States for Accessibility */
+.form-dialog-content .MuiInputBase-root:focus-within {
+  box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.12);
+}
+
+/* Disabled State */
+.form-dialog-content .MuiInputBase-root.Mui-disabled {
+  background-color: #f5f5f5;
+  opacity: 0.7;
+}
+
+.form-dialog-content .MuiInputBase-input.Mui-disabled {
+  color: #9e9e9e;
+  -webkit-text-fill-color: #9e9e9e;
+}
+
+/* Typography in Forms */
+.form-dialog-content .MuiTypography-h6 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #1a1a1a;
+  margin-top: 8px !important;
+  margin-bottom: 20px !important;
+}
+
+.form-dialog-content .MuiTypography-body2 {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+}
+
+.form-dialog-content .MuiTypography-subtitle2 {
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+  color: #2c3e50;
+  margin-bottom: 12px !important;
+}
